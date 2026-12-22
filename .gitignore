@@ -213,3 +213,6 @@ font/Silkscreen*
 logo/logo_.*
 output/*.pdf
 
+
+bilder/*
+!bilder/README.md

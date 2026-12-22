@@ -1,11 +1,1 @@
-Place `special-dates.csv` here.
-
-Layout `"month-day","note:note2:note3"`
-
-max. 12 chars per note entry
-
-e.g. 
-````
-"02-14","Heidi:Richi"
-"03-11","Neo"
-````
+UTF-8, zwei CSV-Spalten, z. B. "02-29","Anna:Paul". Wiederkehrend nach Monat und Tag. Mehrere Zeilen pro Tag sind möglich. Maximal 7 Einträge mit Foto, sonst 18. Lange Texte werden gekürzt.

@@ -1,1 +1,2 @@
-pymupdf
+PyMuPDF==2.3
+Pillow==13.0.0
