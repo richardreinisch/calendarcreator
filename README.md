@@ -63,46 +63,26 @@ Paketprüfung am 22.12.2026 mit pip-audit auf dem vollständigen Paketstand der 
 
 ## Optionaler Zusatz Zeitreise 2027
 
-**Zeitreise 2027** ist eine Sammlung von 53 Bildideen für den Calendarcreator. Jede Woche erzählt von einer positiven Errungenschaft der Menschheit. Die Reise beginnt mit der Musik der Eiszeit, führt unter anderem in eine Töpferwerkstatt in Flavia Solva und endet mit einem Blick ins Universum durch das James-Webb-Weltraumteleskop.
+**Von Tesla bis zum James-Webb-Teleskop** erzählt in 53 Wochen von Entdeckungen, Erfindungen und gesellschaftlichen Fortschritten zwischen 1888 und 2022. Der Kalender beginnt mit Teslas Wechselstrommotor. Über die erste Mondlandung und das World Wide Web führt die Reise bis zum ersten Tiefenfeld von Webb. Die Bilder sind frei interpretierte KI-Illustrationen im Cyberpunk-Stil. Die Motive folgen der historischen Reihenfolge nach Jahren, unabhängig vom Jahrestag. Geräte und Personen können vom historischen Vorbild abweichen.
 
-Du kannst einzelne Motive auswählen oder die ganze Serie mit einer lokalen KI wie ComfyUI und SDXL gestalten. Enthalten sind englische Bildprompts und passende deutsche Titel mit Zeitangaben. Die Bilder erzeugst du selbst. Der Calendarcreator setzt die Beschriftung auf Wunsch direkt ins PDF.
-
-Öffne [die Motivübersicht](prompts/Zeitreise-2027.html) lokal im Browser. Die Suche findet Motive nach KW, Bildnummer, Zeit oder Stichwort. Die Kopierfunktion übernimmt den englischen Bildprompt. Falls die Zwischenablage gesperrt ist, den markierten Text mit Strg+C kopieren.
-
-Die Motive sind chronologisch angeordnet und unabhängig von Jahrestagen. Frühe Szenen zeigen oft längere Entwicklungen. Daten sind zum Teil Näherungen und die Motive künstlerische Rekonstruktionen. Orte, Kleidung und Geräte nach der Generierung prüfen.
-
-### Ein Bild mit ComfyUI erstellen
-
-1. Einen lokalen Text-zu-Bild-Workflow mit deinem Modell öffnen, etwa SDXL. Den Inhalt von prompts/16.txt in den positiven Textencoder kopieren. Optional prompts/negative.txt als negativen Prompt verwenden, wenn das Modell dieses Feld unterstützt.
-2. Als Ausgangswert 1536 × 544 Pixel mit Batchgröße 1 versuchen. Bei wenig Grafikspeicher 1152 × 408 wählen. Ein möglicher Start für SDXL sind 28 Schritte, CFG 6 und DPM++ 2M mit Karras. Die Einstellungen an das Modell anpassen. Das Hauptmotiv mittig halten. Oben bleibt Raum für die Bindung und unten belegt der Titel 11 mm des 74 mm hohen Bildes.
-3. Das Ergebnis prüfen, bei Bedarf hochskalieren und als bilder/16.png ablegen. Automatisch angehängte Zähler im Dateinamen entfernen. Bild 16 zeigt Flavia Solva, KW 15 ab 12. April 2027. Das gewünschte Druckformat ist 2480 × 874 Pixel.
-4. Nach der Installation im Projektordner ausführen.
+Alle 53 Wochenmotive und das Tesla-Titelbild liegen fertig in **zeitreise/**. Nach der Installation genügt in der aktivierten Python-Umgebung ein Aufruf.
 
 ```sh
-python main.py --year 2027 --titles
+python main.py --zeitreise
 ```
 
-Der Generator setzt Titel und Zeit als PDF-Text in einen dunkelblauen Streifen. Bei `--fit contain` bleibt das vollständige Foto oberhalb des Streifens sichtbar. Ohne `--titles` bleibt das Bild frei. Für Seiten ohne Bild entfällt die Beschriftung automatisch.
+Unter Windows ohne Aktivierung funktioniert auch `.venv\Scripts\python.exe main.py --zeitreise`. Die PDFs landen in **output/Zeitreise/**. Für den Druck die Datei mit **A4_Duplex** wählen. Der normale Aufruf ohne Parameter verwendet weiterhin deine eigenen Fotos in bilder/.
 
-### Eigene Titel
+### Bilder und Titel ändern
 
-In **data/titles.csv** die Spalten Zeit und Titel bearbeiten. UTF-8 und Semikolon beibehalten. Zeit darf leer sein. Bei leerem Titel entfällt der gesamte Streifen. Die Seitenzahl ist die Bildnummer, keine ISO-KW. Optional eine Zeile für 00 mit eigenem Titelbild ergänzen. Eigene Datei laden mit `python main.py --titles data/meine-titel.csv`.
+- Die Nummern 00 bis 53 bezeichnen das Titelbild und die Wochenansichten. 01 ist KW 53 von 2026 mit dem 1. Jänner 2027. 53 ist KW 52 von 2027.
+- Für eigene Illustrationen eine PNG-Datei im Ordner zeitreise ersetzen. Die Bilder werden mittig mit dunklem Rand und Platz für die Lochung eingepasst. Die gelieferten Panoramen sind rund 880 Pixel breit. Für besonders feine Drucke kannst du höher aufgelöste Varianten einsetzen.
+- In **data/titles.csv** kannst du Zeit und Titel bearbeiten. Eine leere Titelzelle blendet den Streifen aus. CSV als UTF-8 mit Semikolon speichern. Mit `python main.py --zeitreise --titles data/meine-titel.csv` kannst du eine eigene Datei verwenden.
+- In der [Motivübersicht](prompts/Zeitreise-2027.html) findest du englische Prompts zum Kopieren, auch einzeln in **prompts/01.txt** bis **53.txt** sowie als **prompts/prompts.csv**. **00.txt** enthält das Titelmotiv. Die Texte beschreiben die Szenen für eigene Varianten. Die fertigen Illustrationen wurden in Gruppen generiert. Für alternative Motive etwa in ComfyUI den jeweiligen Prompt mit einem Bildmodell verwenden und ein breites Panorama wählen. Die Titel setzt der Calendarcreator selbst.
 
-```csv
-Seite;Zeit;Titel
-01;Vor rund 40.000 Jahren;Musik in der Eiszeit
-16;163 n. Chr.;Ein Morgen in Flavia Solva
-17;;
-```
+### Historische Hintergründe
 
-### Stapelverarbeitung
-
-**prompts/prompts.csv** enthält die englischen Prompts, den optionalen Negativprompt, Bilddateinamen, Montag, ISO-Woche und die ursprünglichen Titel. Für eigene Skripte mit UTF-8-SIG und Komma lesen. Alternativ die nummerierten TXT-Dateien 01 bis 53 in Reihenfolge verarbeiten. Das Projekt erzeugt PDFs aus fertigen Bildern. Es startet keine KI und lädt keine Modelle herunter. Die HTML- und CSV-Übersicht sind Momentaufnahmen für 2027. Änderungen an data/titles.csv gelten direkt für die PDF-Ausgabe.
-
-### Einige historische Anhaltspunkte
-
-- [Eiszeitkunst der Schwäbischen Alb](https://whc.unesco.org/en/list/1527/)
-- [Aquakultur von Budj Bim](https://whc.unesco.org/en/list/1577/)
-- [Caral-Supe](https://whc.unesco.org/en/list/1269/)
-- [Persische Qanate](https://whc.unesco.org/en/list/1506/)
-- [Groß-Simbabwe](https://whc.unesco.org/en/list/364/)
+- [Computer History Museum zum Transistor](https://www.computerhistory.org/revolution/story/273)
+- [CERN zur Geschichte des Web](https://home.cern/cern-celebrates-20-years-of-a-free-open-web/)
+- [LIGO zum Nachweis von Gravitationswellen](https://dcc.ligo.org/LIGO-P150914/public)
+- [NASA zum ersten Webb-Tiefenfeld](https://www.nasa.gov/news-release/president-biden-reveals-first-image-from-nasas-webb-telescope/)

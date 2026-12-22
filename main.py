@@ -221,6 +221,10 @@ def caption(page, era, title):
 
 def calendar_pdf(doc, year, folder, fit, titles=None):
     captions = read_titles(titles)
+    neon = folder.resolve() == (ROOT / "zeitreise").resolve()
+    night = (.027, .048, .11)
+    cyan = (.15, .87, .98)
+    rose = (1, .21, .53)
     holidays = {}
     for yr in range(year - 1, year + 2):
         holidays.update(get_styrian_holidays(yr))
@@ -232,7 +236,20 @@ def calendar_pdf(doc, year, folder, fit, titles=None):
             path = photo_path(folder, f"{n:02}")
             if start:
                 page.show_pdf_page(page.rect, photo if path else plain, 0)
-            if path:
+            if path and neon:
+                page.draw_rect(box(0, 0, 210, 74 if start else 148), color=None, fill=night)
+                area = box(0, 8, 210, 64 if start and captions.get(n, ("", ""))[1] else 74)
+                page.insert_image(area, stream=image_bytes(path, "contain"))
+                if start and n in captions:
+                    caption(page, *captions[n])
+                if not start:
+                    page.draw_rect(box(0, 74, 210, 74.6), color=None, fill=rose)
+                    label(page, 11, 86, "CALENDARCREATOR     /     CYBERPUNK EDITION", 9, 184, cyan, True)
+                    label(page, 10, 106, "ZEITREISE", 42, 122, (1, 1, 1), True)
+                    label(page, 133, 106, str(year), 42, 66, rose, True, 1)
+                    label(page, 11, 118, "Von Tesla bis zum James-Webb-Teleskop", 15, 188, (1,1,1))
+                    label(page, 11, 136, "1888     /     53 WOCHEN     /     2022", 10, 186, cyan, True)
+            elif path:
                 area = box(0, 0, 210, 74) if fit == "cover" else box(6, 9, 204, 73)
                 if fit == "contain" and captions.get(n, ("", ""))[1]:
                     area = box(6, 9, 204, 62)
@@ -241,7 +258,7 @@ def calendar_pdf(doc, year, folder, fit, titles=None):
                     caption(page, *captions[n])
             if start:
                 week(page, start, year, holidays, notes, bool(path))
-            else:
+            elif not (neon and path):
                 logo = ROOT / "logo/logo.png"
                 if not path and logo.is_file():
                     page.insert_image(box(85, 39, 125, 79), stream=image_bytes(logo, "contain"))
@@ -299,7 +316,15 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=ROOT / "output")
     parser.add_argument("--titles", nargs="?", type=Path, const=ROOT / "data/titles.csv",
                         help="Bildtitel aus data/titles.csv oder eigener CSV einblenden")
+    parser.add_argument("--zeitreise", action="store_true", help="Cyberpunk-Serie 2027 mit Bildern und Titeln")
     args = parser.parse_args()
+    if args.zeitreise:
+        if args.year != 2027:
+            parser.error("Die Zeitreise ist für 2027 angelegt")
+        args.images = ROOT / "zeitreise"
+        args.titles = args.titles or ROOT / "data/titles.csv"
+        if args.output == ROOT / "output":
+            args.output /= "Zeitreise"
     if not 1583 <= args.year <= 9998:
         parser.error("Jahr zwischen 1583 und 9998 wählen")
     if not args.images.is_dir():
